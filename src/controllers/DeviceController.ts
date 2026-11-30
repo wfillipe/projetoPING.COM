@@ -12,7 +12,8 @@ async function check(device: Device) {
       message: err instanceof Error ? err.message.slice(0, 200) : "Erro no ping" });
   }
 }
-function parseId(input: string): number {
+function parseId(input: string | string[]): number {
+  if (typeof input !== "string") throw new ApiError(400, "ID de dispositivo inválido.");
   const id = Number(input);
   if (!/^\d+$/.test(input) || !Number.isSafeInteger(id) || id < 1) throw new ApiError(400, "ID de dispositivo inválido.");
   return id;

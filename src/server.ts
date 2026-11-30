@@ -1,27 +1,10 @@
-import express from "express";
-import path from "node:path";
 import cron from "node-cron";
 import { config } from "./config";
-import "./database";
-import api from "./routes";
+import { app } from "./app";
 import { DeviceModel } from "./models/Device";
 import { CheckModel } from "./models/Check";
 import { ping } from "./services/monitoring";
-import { errorHandler, notFound } from "./utils/errors";
 
-const app = express();
-app.disable("x-powered-by");
-app.use((_req, res, next) => {
-  res.setHeader("X-Content-Type-Options", "nosniff");
-  res.setHeader("X-Frame-Options", "DENY");
-  res.setHeader("Referrer-Policy", "no-referrer");
-  next();
-});
-app.use(express.json({ limit: "16kb" }));
-app.use("/api", api);
-app.use(express.static(path.resolve(process.cwd(), "public")));
-app.use(notFound);
-app.use(errorHandler);
 let running = false;
 async function monitor() {
   if (running) return;

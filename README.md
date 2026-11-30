@@ -17,6 +17,23 @@ npm run dev
 No Windows PowerShell, use `Copy-Item .env.example .env` e edite o `.env`.
 Abra **http://localhost:3000**. Para execução compilada: `npm run build && npm start`.
 
+## Testes automatizados
+
+Com as dependências instaladas (`npm ci`), rode os três testes com os comandos abaixo. No PowerShell, use `npm.cmd` e `npx.cmd` se a execução dos scripts `.ps1` estiver bloqueada.
+
+```bash
+npx playwright-core install chromium
+npm test
+```
+
+| Comando | Cenário |
+|---|---|
+| `npm run test:unit` | Validação das faixas IPv4 privadas, loopback e entradas inválidas. |
+| `npm run test:integration` | Cadastro, login e consulta do perfil via API HTTP com SQLite. |
+| `npm run test:e2e` | Cadastro, restauração da sessão após recarregar e logout pela interface no navegador. |
+
+O teste unitário e o de integração podem ser executados sem instalar o Chromium. Os testes de integração e E2E sobem o Express em uma porta local aleatória e usam um banco SQLite temporário. Para usar o Edge já instalado no Windows, substitua a instalação do Chromium por `$env:PLAYWRIGHT_CHANNEL = 'msedge'` no PowerShell.
+
 ## Arquitetura
 - `public/`: interface original adaptada para API e JWT.
 - `src/routes/`: rotas e métodos HTTP; `src/controllers/`: validações e operações.

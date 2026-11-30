@@ -5,7 +5,11 @@
   "scripts": {
     "dev": "tsx watch src/server.ts",
     "build": "tsc",
-    "start": "node dist/server.js"
+    "start": "node dist/server.js",
+    "test": "npm run build && node --test tests/unit.test.js tests/integration.test.js tests/e2e.test.js",
+    "test:unit": "npm run build && node --test tests/unit.test.js",
+    "test:integration": "npm run build && node --test tests/integration.test.js",
+    "test:e2e": "npm run build && node --test tests/e2e.test.js"
   },
   "dependencies": {
     "bcryptjs": "^2.4.3",
@@ -21,6 +25,7 @@
     "@types/express-session": "^1.18.1",
     "@types/node": "^22.13.4",
     "@types/node-cron": "^3.0.11",
+    "playwright-core": "^1.63.0",
     "tsx": "^4.19.3",
     "typescript": "^5.7.3"
   }
